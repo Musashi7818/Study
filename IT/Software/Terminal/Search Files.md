@@ -4,7 +4,14 @@ tags:
 ImgUrl: https://compras.wiki.ufsc.br/images/9/95/Search.png
 ---
 # Introduction:
+Before we talk about the search commands, it's crucial to understand the notation behind it.
 
+In 1950, on first years of computing, a mathematician called Stephen Kleene have described the most important String-searching algorithms for Unix-like operating systems, the **Regular Expression**, while studying models of neural networks.
+
+And this will be the main thing for us in here.
+
+
+***
 # find:
 **The file pattern Finder:**
 
