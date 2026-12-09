@@ -20,52 +20,8 @@
               "icon": "lucide-file",
               "title": "Search Files"
             }
-          },
-          {
-            "id": "88336951a46da58e",
-            "type": "leaf",
-            "pinned": true,
-            "state": {
-              "type": "terminal:terminal",
-              "state": {
-                "terminal:terminal": {
-                  "cwd": "/home/musashi/Vaults/Study",
-                  "focus": false,
-                  "profile": {
-                    "args": [],
-                    "environment": [],
-                    "executable": "/bin/sh",
-                    "followTheme": true,
-                    "name": "",
-                    "platforms": {
-                      "linux": true
-                    },
-                    "pythonExecutable": "python3",
-                    "restoreHistory": false,
-                    "rightClickAction": "copyPaste",
-                    "successExitCodes": [
-                      "0",
-                      "SIGINT",
-                      "SIGTERM"
-                    ],
-                    "terminalOptions": {
-                      "documentOverride": null
-                    },
-                    "type": "integrated",
-                    "win32Backend": "conpty"
-                  },
-                  "profileSourceId": "linuxIntegratedDefault",
-                  "serial": null,
-                  "userTitle": ""
-                }
-              },
-              "pinned": true,
-              "icon": "terminal:tab-bezel",
-              "title": "sh"
-            }
           }
-        ],
-        "currentTab": 1
+        ]
       },
       {
         "id": "dddbef9ed6edc43a",
@@ -244,6 +200,7 @@
             "state": {
               "type": "outline",
               "state": {
+                "file": "IT/Software/Terminal/Search Files.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -309,7 +266,7 @@
       "iconic-custom:Open rulebook": false
     }
   },
-  "active": "88336951a46da58e",
+  "active": "54da92fdb83be566",
   "lastOpenFiles": [
     "IT/Software/Terminal/Search Files.md",
     "IT/Software/Terminal/Terminal.md",

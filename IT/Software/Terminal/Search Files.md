@@ -10,6 +10,15 @@ In 1950, on first years of computing, a mathematician called Stephen Kleene have
 
 And this will be the main thing for us in here.
 
+***
+## Regular Expression:
+Also called **Regex** or **RE**, consist of a character sequences that help to locate and modify a corresponding sequence of string characters.
+
+
+> [!quote] LPIC-1 Reference
+> [String-searching algorithms are widely used by several data-processing tasks, so much that Unix-like operating systems have their own ubiquitous implementation: _Regular expressions_, often abbreviated to _REs_. Regular expressions consist of character sequences that make up a generic pattern used to locate and sometimes modify a corresponding sequence in a larger string of characters.](https://learning.lpi.org/en/learning-materials/101-500/103/103.7/103.7_01/#:~:text=String,characters%2E)
+
+
 
 ***
 # find:
