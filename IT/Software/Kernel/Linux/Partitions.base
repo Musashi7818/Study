@@ -1,0 +1,10 @@
+views:
+  - type: cards
+    name: View
+    filters:
+      and:
+        - file.tags.contains("Partition")
+    image: note.ImgUrl
+    imageAspectRatio: 0.6
+    cardSize: 320
+    imageFit: contain

@@ -1,0 +1,9 @@
+views:
+  - type: cards
+    name: View
+    filters:
+      and:
+        - file.tags.contains("Study")
+    image: note.ImgUrl
+    imageAspectRatio: 0.6
+    imageFit: contain

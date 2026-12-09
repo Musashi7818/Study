@@ -1,0 +1,11 @@
+views:
+  - type: cards
+    name: View
+    filters:
+      and:
+        - file.tags.contains("PartitionTable")
+    order:
+      - file.name
+      - Description
+      - Content
+    image: note.ImgUrl

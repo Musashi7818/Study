@@ -1,0 +1,16 @@
+views:
+  - type: cards
+    name: Table
+    filters:
+      and:
+        - file.tags.containsAny("FHS")
+    order:
+      - file.name
+      - Description
+      - Proprieties
+      - Content
+    sort:
+      - property: file.name
+        direction: DESC
+    image: note.ImgUrl
+    imageAspectRatio: 0.9

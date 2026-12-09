@@ -1,0 +1,10 @@
+views:
+  - type: cards
+    name: Table
+    filters:
+      and:
+        - file.tags.contains("PackageManager")
+    image: note.ImgUrl
+    imageAspectRatio: 0.65
+    cardSize: 200
+    imageFit: contain

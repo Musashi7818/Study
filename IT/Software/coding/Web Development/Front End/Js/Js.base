@@ -1,0 +1,12 @@
+views:
+  - type: cards
+    name: Table
+    filters:
+      and:
+        - file.tags.contains("js")
+    order:
+      - file.name
+      - summary
+    image: note.img
+    imageAspectRatio: 0.65
+    cardSize: 240

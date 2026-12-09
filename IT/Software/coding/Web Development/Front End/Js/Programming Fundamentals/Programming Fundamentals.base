@@ -1,0 +1,11 @@
+views:
+  - type: cards
+    name: Table
+    filters:
+      and:
+        - file.tags.contains("CodingBasics")
+    order:
+      - file.name
+    image: note.img
+    cardSize: 260
+    imageAspectRatio: 0.75

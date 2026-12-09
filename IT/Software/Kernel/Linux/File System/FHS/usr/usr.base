@@ -1,0 +1,13 @@
+views:
+  - type: cards
+    name: View
+    filters:
+      and:
+        - file.tags.contains("/usr")
+    order:
+      - file.name
+      - tags
+      - Description
+      - Content
+      - Proprieties
+    image: note.ImgUrl

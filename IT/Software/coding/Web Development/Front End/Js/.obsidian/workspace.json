@@ -1,0 +1,224 @@
+{
+  "main": {
+    "id": "143c61b23e3a9fd0",
+    "type": "split",
+    "children": [
+      {
+        "id": "d59f01a95e91b887",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "e531933cc6a84fb6",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Programming Fundamentals/Data Types.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Data Types"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "0705b327eb26876a",
+    "type": "split",
+    "children": [
+      {
+        "id": "08356a340b38d078",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "609183d040657049",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "151c7f11ad84fcaa",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "d0593968f5993b72",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "right": {
+    "id": "c61bdaf9e6decd48",
+    "type": "split",
+    "children": [
+      {
+        "id": "3fcb125fe89756dd",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "53294d0570af7132",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "24f80d6e0ad78628",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Excalidraw/Drawing 2026-10-09 13.45.45.excalidraw.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "94a23ab7c6811f80",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "945728c45e2071cb",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "32aa9b05c403ec6e",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          },
+          {
+            "id": "e3011fcbf2a592df",
+            "type": "leaf",
+            "state": {
+              "type": "excalidraw-sidepanel",
+              "state": {},
+              "icon": "excalidraw-icon",
+              "title": "Excalidraw Sidepanel"
+            }
+          }
+        ],
+        "currentTab": 5
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false,
+      "obsidian-excalidraw-plugin:New drawing": false
+    }
+  },
+  "active": "e531933cc6a84fb6",
+  "lastOpenFiles": [
+    "Programming Fundamentals/Programming Fundamentals.md",
+    "Programming Fundamentals/Functions.md",
+    "Js.base",
+    "Programming Fundamentals/Statements.md",
+    "Excalidraw/Drawing 2026-10-09 13.45.45.excalidraw.md",
+    "Programming Fundamentals/Data Types.md",
+    "Js.md",
+    "DOM.md",
+    "Web apis.md",
+    "Dynamic Html Content.md",
+    "Programming Fundamentals/Variables.md",
+    "Programming Fundamentals/Operators.md",
+    "Programming Fundamentals/Programming Fundamentals.base",
+    "Excalidraw/Js.excalidraw.md",
+    "Programming Fundamentals",
+    "Excalidraw/Js.excalidraw.png",
+    "Excalidraw/Drawing 2026-09-14 22.54.19.excalidraw.md",
+    "Untitled 2.base",
+    "Excalidraw"
+  ]
+}

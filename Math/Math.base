@@ -1,0 +1,10 @@
+views:
+  - type: cards
+    name: View
+    filters:
+      and:
+        - file.tags.contains("Math")
+    image: note.ImgUrl
+    imageAspectRatio: 0.65
+    cardSize: 200
+    imageFit: contain

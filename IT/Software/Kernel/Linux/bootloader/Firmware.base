@@ -1,0 +1,7 @@
+views:
+  - type: cards
+    name: View
+    filters:
+      and:
+        - file.tags.contains("Firmware")
+    image: note.ImgUrl

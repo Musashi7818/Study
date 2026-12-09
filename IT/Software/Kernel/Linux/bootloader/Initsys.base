@@ -1,0 +1,14 @@
+views:
+  - type: cards
+    name: View
+    filters:
+      and:
+        - file.tags.contains("InitSys")
+    order:
+      - file.name
+      - Description
+      - Content
+    image: note.ImgUrl
+    imageFit: contain
+    cardSize: 220
+    imageAspectRatio: 0.65

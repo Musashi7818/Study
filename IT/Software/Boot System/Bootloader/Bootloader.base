@@ -1,0 +1,9 @@
+views:
+  - type: cards
+    name: View
+    filters:
+      and:
+        - file.tags.contains("Bootloader")
+    image: note.ImgUrl
+    imageAspectRatio: 0.75
+    cardSize: 270

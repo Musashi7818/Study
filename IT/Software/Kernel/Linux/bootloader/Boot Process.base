@@ -1,0 +1,14 @@
+views:
+  - type: cards
+    name: View
+    filters:
+      and:
+        - file.tags.contains("BootProcess")
+    order:
+      - file.name
+      - Content
+      - Description
+    image: note.ImgUrl
+    cardSize: 240
+    imageAspectRatio: 0.75
+    imageFit: contain
