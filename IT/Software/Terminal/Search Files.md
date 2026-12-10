@@ -8,17 +8,163 @@ Before we talk about the search commands, it's crucial to understand the notatio
 
 In 1950, on first years of computing, a mathematician called Stephen Kleene have described the most important String-searching algorithms for Unix-like operating systems, the **Regular Expression**, while studying models of neural networks.
 
+Later, on 1970 **Ken Thompson** published a method to compile **Regex**[^1] for fast searching and use it on editors like [[Search Files#grep|grep]], [[Search Files#sed|sed]], ed and awk. 
+
 And this will be the main thing for us in here.
 
 ***
 ## Regular Expression:
 Also called **Regex** or **RE**, consist of a character sequences that help to locate and modify a corresponding sequence of string characters.
 
-
 > [!quote] LPIC-1 Reference
 > [String-searching algorithms are widely used by several data-processing tasks, so much that Unix-like operating systems have their own ubiquitous implementation: _Regular expressions_, often abbreviated to _REs_. Regular expressions consist of character sequences that make up a generic pattern used to locate and sometimes modify a corresponding sequence in a larger string of characters.](https://learning.lpi.org/en/learning-materials/101-500/103/103.7/103.7_01/#:~:text=String,characters%2E)
 
+>[!example] Have the ability to:
+• Write parsing rules to requests in HTTP servers, nginx in particular.
+• Write scripts that convert text-based datasets to another format.
+• Search for occurrences of interest in journal entries or documents.
+• Filter markup documents, keeping semantic content.
 
+> [!abstract] There's two types of REs:
+># [[Search Files#BRE|Basic Regular Expression:]]
+> **Also called BRE.**
+> The most basic way to search:
+> - Ordinary characters.
+> - Ranges.
+> - Redundancy.
+> - Location specify.
+># [[Search Files#ERE|Extended Regular Exrpession:]]
+>**Also called ERE.**
+> - 
+
+Search sources:
+- [LPIC-103.7 lesson 1](https://learning.lpi.org/en/learning-materials/101-500/103/103.7/103.7_01/)
+- [Switch.com](https://swtch.com/~rsc/regexp/regexp1.html)
+- [Opengroup.org](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap09.html)
+
+***
+### BRE:
+**The most basic form of a RE.**
+
+Is the most basic form or Regex search, in here u search by:
+- Using simple strings.
+	Ex: BRE
+- Using quotation marks, so some special characters will have special meaning:
+	Ex: "ab.r"
+- Using **\[ ]**  to set ranges:
+	Ex: "\[0-9]"
+	If there's a ^ inside a range, it select everything that's not inside it.
+- Using a \<asterisk>, to use any character except NUL.
+	Ex: "B.E"
+- Using a \* to define zero or more occurrences.
+	Ex: "\[0-9]\*"
+- Using a ^ to match only if the RE is on the start of the line.
+	Ex "^Search"
+- Using a $ to match only if the RE is on the end of the line.
+	Ex: "end$"
+
+> [!EXAMPLE] One more thing that is useful for search is the **\<backslash>** which is used as a **escape sequence**, it means that anything before it will be read as literal.
+>-  `\[`
+>- `\.`
+>- `\^`
+>- `\$`
+
+> [!faq]
+>On 1968 **Ken Thompson** put **RE** into the **QED** editor, ed and grep at **Bell Labs**, in this time he just used `. [ ] * ^ $` as characters with specific search meaning, making every other (except for `\`) as literal.
+
+> [!example] Examples of **BRE** searching:
+>Any occurrence of an **IPv4**:
+> ```Regex
+>"[0-9]\.[0-9]\.[0-9]\.[0-9]."
+> ```
+>Ending with "**RE**" and any character.
+>```Regex
+>"RE.$"
+>```
+
+This notation was really helpful for Unix ecosystem, being used on tools like ed, grep, sed and awk.
+
+The `grep`comes from the `ed` command `g/re/p`, that is used to **print all occurrences of the given re**.
+
+***
+#### Ranges:
+
+> [!example] For help in other types of ranges:
+> # [:alnum:]
+> Alphanumeric character.
+># [:alpha:]
+> Alphabetic character.
+># [:xdigit:]
+> Hexadecimal digit.
+> # [:digit:]
+> Digits (0-9)
+># [:asicii:]
+> ASCII character set.
+># [:blank:]
+> Space or tab.
+># [:space:]
+>White-space characters:
+>- \f =>Form-feed
+>- \n => Newline.
+>- \r => Carriage Return.
+>- \t => Horizontal Tab.
+>- \v => Vertical Tab.
+># [:cntrl:]
+>Control character.
+># [:graph:]
+>Printable character except space.
+># [:lower:]
+> Lowercase character.
+># [:upper:]
+> Uppercase character.
+># [:print:]
+> Any printable character (less space).
+># [:punct:]
+> Printable character (including space and alphanumeric characters.)
+***
+
+***
+### ERE:
+**All inside BRE, with more.**
+
+By using **BRE** is easy to see that it's quite annoying.
+U can't define a minimum and a maximum number of times of match, neither a second option if it don't match.
+
+Because of that, on 1979 Alfred Aho, at Bell Labs, wrote the `egrep` introduction to Regex the `+ ? | ( )` as operators.
+
+> [!faq]
+> The `( )` operator used to work as `\( \)` before the **egrep** was created, but all others that come next became useful in **BRE** later with `\`
+
+Some time later the `{m,n}` repetition counts operator were added.
+
+Later on 1992 **POSIX.2** gave it the name of "**Extended Regular Expression**" and finally defined it formally, together with **BRE**.
+
+The meaning of those are:
+- \+ => Defines **one or more** matches (can't be 0).
+	Ex: "a+"
+- ? => Defines **zero or one** matches (nothing more).
+	Ex: "a?"
+- {n,m} => Define a **maximum** and **minimum** number of matches (skipping n set it as 0, skipping m set n as max and min).
+	Ex: "a{2}"
+- ( ) => Defines a group.
+	Ex: "(ab)"
+- | => Defines an option.
+	Ex: "a|b"
+
+> [!example] With that is easier to search:
+> Any occurrence of an **IPv4**:
+> ```regex
+>"([0-9].){4}"
+> ```
+> An date in a **\[dd] \[mm] \[yy]** format:
+> ```regex
+>"[0-9]{2}-[0-9]{2}-[0-9]{4}"
+> ```
+
+All those operators can be used by **BRE** by adding a \ in front of it.
+
+***
+## PCRE:
 
 ***
 # find:
@@ -755,47 +901,10 @@ In 1999 ECMAScrpit[^5] 3 adds regex to JavaScript standard.
 
 In 2015 PCRE2[^6] is releaseased.
 
-
-> [!tip] Key concepts on advanced search:
-> # [[#Regular expressions]]:
-> **REs** are the Unix ubiquitous string-searching algorithm.
-> 
-> Divided into two:
-> - [[#Basic REs]]
-> - [[#Extended REs]]
-> # [[#Atoms]]:
-> The basic element of a RE, is just a character that may or may not have special meaning.
-> 
->The main ones are:
->- .
->- ^
->- $
-># [[#Globbing]]:
-
-***
-## Regular expressions:
-Also called **Regex**, is the language used by Unix-like systems to locate and modify a specific sequence of characters inside files.
-
-Created in 1950 by a mathematician called Stephen Kleene while studying models of neural networks.
-
-### How it works
-
-A regex engine reads your pattern, builds an internal machine and runs the text through it.
-
-**Theory.** Strict regular expressions combine three operations: concatenation (`ab`), union (`a|b`) and repetition (`a*`). Kleene's theorem says they describe exactly the languages that finite automata recognize.
-
-**Example.** For `ab*c`, the automaton has these states:
-
-1. Start: reading `a` goes to state 2.
-2. Reading `b` stays in state 2; reading `c` goes to state 3.
-3. Match found.
-
 **Engine types**
 
 - **Automaton (DFA[^8]/NFA[^9]):** follows all possibilities without rewinding, so time grows linearly with the text. Examples: Rust regex, RE2.
 - **Backtracking:** tries one path and rewinds on failure. It supports more features but can take exponential time. Examples: PCRE, Perl, JavaScript.
-
-**Main uses:** searching (`grep`), replacing (`sed`), extracting fields (`awk`) and validating input.
 
 ***
 ## Notation
@@ -825,216 +934,6 @@ The table uses ERE, the flavor of `grep -E`.
 - **BRE:** write `\(...\)` and `\{n,m\}`. GNU tools also accept `\+`, `\?` and `\|`.
 - **PCRE and ECMAScript:** add `\d`, lazy quantifiers like `*?` and lookaheads `(?=...)`.
 
-**Worked example:** find dates such as 2026-12-08.
-
-```bash
-grep -E '[0-9]{4}-[0-9]{2}-[0-9]{2}' notes.txt
-```
-
-`[0-9]{4}` matches four digits (the year), each `-` is literal, and `[0-9]{2}` matches two digits. It checks the shape only, so 2026-99-99 also matches.
-
-[Regular Expression](https://swtch.com/~rsc/regexp/regexp1.html)
-
-> [!quote] LPIC-1 Reference:
-> [String-searching algorithms are widely used by several data-processing tasks, so much that Unix- like operating systems have their own ubiquitous implementation: Regular expressions, often abbreviated to REs.](https://learning.lpi.org/en/learning-materials/101-500/103/103.7/103.7_01/#:~:text=String,REs%2E)
-
->[!example] Have the ability to:
-• Write parsing rules to requests in HTTP servers, nginx in particular.
-• Write scripts that convert text-based datasets to another format.
-• Search for occurrences of interest in journal entries or documents.
-• Filter markup documents, keeping semantic content.
-
-As defined by POSIX, there are two forms of regular expressions.
-
-Most text related programs in any conventional Linux distribution support both forms, so it's important to be used on both.
-
-> [!tip] The two types of REs:
-> # [[#Basic REs]]:
-> More simple and limited, but can use some **Extended REs** by adding specific elements.
-> # [[#Extended REs]]:
-> More complex and with more delimiters.
-
-***
-### Basic REs:
-Use **Extend REs** by adding some `\`.
-
-***
-#### Quantifiers:
-**Adjust the reach of an atom.**
-
->[!quote] LPIC-1 Reference
->[Atom quantifiers define atom sequences, that is, matches occur when a contiguous repetition for the atom is found in the string.](https://learning.lpi.org/en/learning-materials/101-500/103/103.7/103.7_01/#:~:text=Atom%20quantifiers%20define%20atom%20sequences%2C%20that%20is%2C%20matches%20occur%20when%20a%20contiguous%20repetition%20for%20the%20atom%20is%20found%20in%20the%20string%2E)
-
-> [!tip]
-> # *
-> Occurs zero or more times.
-> # \\+
-> One or more in sequence.
-> # \\?
-> Once or never.
-
-***
-#### Bounds:
-
-
-> [!quote]
-> [A _bound_ is an atom quantifier that, as the name implies, allows a user to specify precise quantity boundaries for an atom.](https://learning.lpi.org/en/learning-materials/101-500/103/103.7/103.7_01/#:~:text=A%20bound%20is%20an%20atom%20quantifier%20that%2C%20as%20the%20name%20implies%2C%20allows%20a%20user%20to%20specify%20precise%20quantity%20boundaries%20for%20an%20atom%2E)
-
-
-> [!tip]
-> # \\{i\\}
->Matches i number of times.
-># \\{i, \\}
->At least i number of times.
-># \\{i,j\\}
->Matches i to j number of times.
-
-***
-#### Branches:
-
-> [!quote]
->[Branches are separated by | and the combined regular expression will match anything that corresponds to any of the branches.](https://learning.lpi.org/en/learning-materials/101-500/103/103.7/103.7_01/#:~:text=Branches%20are%20separated%20by%20%7C%20and%20the%20combined%20regular%20expression%20will%20match%20anything%20that%20corresponds%20to%20any%20of%20the%20branches%2E)
-
-> [!tip]
-># \\|
->Divide into two options.
-
-***
-#### Back Reference:
-
-> [!quote]
-> [An extended regular expression enclosed in `()` can be used in a _back reference_.](https://learning.lpi.org/en/learning-materials/101-500/103/103.7/103.7_01/#:~:text=An%20extended%20regular%20expression%20enclosed%20in%20%28%29%20can%20be%20used%20in%20a%20back%20reference%2E)
-
-> [!tip]
-> # \\(\\)\N
-> Match any RE inside () that repeats at N times.
-
-***
-### Extended REs:
-
-***
-#### Quantifiers:
-
-> [!tip]
-> # *
-> Occurs zero or more times.
-> # +
-> One or more in sequence.
-> # ?
-> Once or never.
-
-***
-#### Bounds:
-
-> [!tip]
-># {i}
-> Mathces i number of times.
-># {i, }
->At least i number of times.
-># {i,j}
-> Matches i to j number of times.
-
-***
-#### Branches:
-
-> [!tip]
-> # |
-> Divide into two options.
-
-***
-#### Back Reference:
-
-> [!tip]
-> # ()\N
-> Match any RE inside () that repeats at N times.
-
-***
-## Atoms:
-**The simplest regular expression contains at least one atom.** 
-
-Is an element of a **RE** that set a specified character.
-
-Most ordinary characters are unambiguous, they retain their literal meaning, while others have special meaning:
-
-> [!tip]
->  # . 
-**Any character.**
->
-># ^
->**Beginning of the line.**
->
-># $
->**End of the line.**
->
-># []
->**Any single character inside it.**
-
-***
-### Special characters:
-**The** `[]` **define a specific character or set of characters.**
- 
-> [!quote]
-> [A bracket expression usually is just a list of literal characters enclosed by `[]`, making the atom match any single character from the list. For example, the expression `[1b]` can be found in both strings `abcd` and `a1cd`.](https://learning.lpi.org/en/learning-materials/101-500/103/103.7/103.7_01/#:~:text=atom%2E-,A,a1cd%2E)
-
-> [!example]
-> ```sh
->grep '[02]' Search\ Files.md
-> ```
->```sh
->grep '[0-9]' Search\ Files.md
->```
-
-There are also some classes and ranges:
-
-> [!example]
-> # [:alnum:]
-> Alphanumeric character.
-># [:alpha:]
-> Alphabetic character.
-># [:xdigit:]
-> Hexadecimal digit.
-> # [:digit:]
-> Digits (0-9)
-># [:asicii:]
-> ASCII character set.
-># [:blank:]
-> Space or tab.
-># [:space:]
->White-space characters:
->- \f =>Form-feed
->- \n => Newline.
->- \r => Carriage Return.
->- \t => Horizontal Tab.
->- \v => Vertical Tab.
-># [:cntrl:]
->Control character.
-># [:graph:]
->Printable character except space.
-># [:lower:]
-> Lowercase character.
-># [:upper:]
-> Uppercase character.
-># [:print:]
-> Any printable character (less space).
-># [:punct:]
-> Printable character (including space and alphanumeric characters.)
-
-***
-## Globbing:
-
-> [!quote]
-> [File globbing is a feature provided by the Unix/Linux shell to represent multiple filenames by using special characters called wildcards.](https://learning.lpi.org/en/learning-materials/101-500/103/103.3/103.3_01/#:~:text=File%20globbing%20is%20a%20feature%20provided%20by%20the%20Unix%2FLinux%20shell%20to%20represent%20multiple%20filenames%20by%20using%20special%20characters%20called%20wildcards%2E)
-
-> [!tip] Wildcards
-> # *
->Anything (including nothing).
-> # ' ' , " " or ``
-> Anything inside is considered REs.
-># ?
-> Any single character.
-># []
-> Any character inside here (including ranges).
-
 ***
 # Footnotes:
 [^1]: Regular expression
@@ -1057,3 +956,5 @@ There are also some classes and ranges:
 	It has the same five parts, but δ may give several next states, or none. It may also take ε-transitions, which consume no character:
 	$\delta \colon Q \times (\sigma \cup \{\varepsilon\}) \to \mathcal{P}(Q)$
 	Here P(Q) is the power set, meaning any subset of states. The NFA accepts if some choice of path ends in an accepting state.
+
+[^9]: 
