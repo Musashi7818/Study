@@ -35,7 +35,9 @@ Also called **Regex** or **RE**, consist of a character sequences that help to l
 > - Location specify.
 ># [[Search Files#ERE|Extended Regular Exrpession:]]
 >**Also called ERE.**
-> - 
+> - Repetition.
+> - Other possible matches.
+> - Groups.
 
 Search sources:
 - [LPIC-103.7 lesson 1](https://learning.lpi.org/en/learning-materials/101-500/103/103.7/103.7_01/)
@@ -54,7 +56,7 @@ Is the most basic form or Regex search, in here u search by:
 - Using **\[ ]**  to set ranges:
 	Ex: "\[0-9]"
 	If there's a ^ inside a range, it select everything that's not inside it.
-- Using a \<asterisk>, to use any character except NUL.
+- Using a \<period>, to use any character except NUL.
 	Ex: "B.E"
 - Using a \* to define zero or more occurrences.
 	Ex: "\[0-9]\*"
@@ -164,8 +166,172 @@ The meaning of those are:
 All those operators can be used by **BRE** by adding a \ in front of it.
 
 ***
-## PCRE:
+## Flags:
+**A short option that changes how pattern is matched or results are used.**
 
+Normally each flag has it own meaning on each tools, so the same character can be used for a different purpose depending on were do u use it.
+
+One of the first appears of some tool using a flag is the `QED`[^9] in 1965 who already has combinations of flags:
+	`g/regex/command`
+	`s/regex/replacemnt/`
+
+It consists basically on a specific **letter** (ex: g) following a **/**:
+	/g
+
+There are also some flags that are most common to have the same value:
+	/g => Normally apply for all matches "**globally**".
+	/p => Normally **prints** the result.
+	/s => Normally used to **swap** the match.
+
+But don't consider that it's a global rule, is just a common case. 
+
+In some tools, like `grep`, the options are used instead of flags:
+	`grep -i` => Ignore case.
+	`grep -v` => Invert match.
+
+The same letter can mean opposite things: Vim's `I` respects case, while GNU `sed`'s `I` ignores it:
+
+| Letter       | Meaning in one tool                            | Meaning in another                                                                     |
+| ------------ | ---------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `I`          | GNU sed: ignore case                           | Vim: case-sensitive, overriding `ignorecase`                                           |
+| `n`          | Vim: only count the matches                    | ed: print the line with its number (suffix); sed uses a plain number for the Nth match |
+| `p`          | ed, sed, Vim: print the line                   | Perl: keep `${^PREMATCH}`, `${^MATCH}` and `${^POSTMATCH}`                             |
+| `e`          | GNU sed: run the result as a shell command     | Vim: do not report an error when nothing matches                                       |
+| `s`          | Perl, JavaScript, PCRE2: `.` matches newline   | ed, sed, Vim: `s` is the substitute command, not a flag                                |
+| `x` and `-E` | Perl, PCRE2 `x`: allow whitespace and comments | `grep -E`: use extended regular expressions (ERE)                                      |
+| `g`          | sed `s///g`: every match on the line           | sed `g` command: copy the hold space into the pattern space; ed `g/re/p`: every line   |
+
+***
+## PCRE:
+Stands for **Perl's Compatible Regular Expression.**
+
+Is a C library that implements Perl's regex syntax, so other programs can use it easier.
+
+Created in 1997 by Philip Hazel and is still maintained today as **PCRE2**.
+
+Many tools use it or something very closed to, including PHP, nginx, Apache, and R.
+
+In 1987 Perl appears and greatly expands the syntax.
+
+https://www.perl.org/
+
+***
+### Flags:
+
+\d => Digit
+
+\w => Word Character
+
+\s => White space
+
+\b => Word Boundary
+
+```sh
+echo "tel 555-1234 ext 42" | grep -oP '\d+'      # 555  1234  42
+echo "foo_bar baz-qux"     | grep -oP '\w+'      # foo_bar  baz  qux  (the - splits words, _ does not)
+echo "cat concat cat."     | grep -oP '\bcat\b'  # cat  cat  (the "cat" inside "concat" is skipped)
+```
+
+### Non-capturing group:
+
+(?:...) => group without saving.
+
+```sh
+echo "aca acc" | grep -oP '(?:a|b)(c)\1'     # acc
+echo "aca acc" | grep -oP '(a|b)(c)\1'       # aca
+```
+
+```sh
+echo "the cat cat, a dog dog, the the end" | grep -oP '(?:the|a) (\w+) \1'    # the cat cat   a dog dog
+echo ----------------------------------------------------------
+echo "the cat cat, a dog dog, a done done, the end end" | grep -oP '(?:the|a) (\w+) \1'    # the cat cat	a dog dog	a done done	 		the end end
+echo ----------------------------------------------------------
+echo "the cat cat, a dog dog, the the end" | grep -oP '(the|a) (\w+) \1'      # (no output)
+```
+
+
+### Named group:
+
+(?\<year>\\d{4}) => Refer to it by name
+
+### Lazy quantifier:
+
+\*? => Match 0 or more time (as least as possible)
+```sh
+echo '<> <> <a> <a> <> <a> <aa> <aaa>' | grep -oP '<.>'
+echo ------------------------------------------
+echo '<> <> <a> <a> <> <a> <aa> <aaa>' | grep -oP '<.*>' 
+echo ------------------------------------------
+echo '<> <> <a> <a> <> <a> <aa> <aaa>' | grep -oP '<.*?>'
+```
+
++? => Match 1 or more times (as least as possible)
+```sh
++? => Match 1 or more times (as least as possible)
+```sh
+echo '<> <> <a> <a> <> <a> <aa> <aaa>' | grep -oP '<.>'
+echo ------------------------------------------
+echo '<> <> <a> <a> <> <a> <aa> <aaa>' | grep -oP '<.+>' 
+echo ------------------------------------------
+echo '<> <> <a> <a> <> <a> <aa> <aaa>' | grep -oP '<.+?>'
+```
+
+[[Lazy quantifiers.excalidraw]]
+![[Lazy quantifiers.excalidraw|692]]
+
+?? => Match 0 or 1 times, (as least as possible)
+```sh
+echo '<> <> <a> <a> <> <a> <aa> <aaa>' | grep -oP '<.>'
+echo ------------------------------------------
+echo '<> <> <a> <a> <> <a> <aa> <aaa>' | grep -oP '<.?>' 
+echo ------------------------------------------
+echo '<> <> <a> <a> <> <a> <aa> <aaa>' | grep -oP '<.??>'
+```
+
+### Possessive quantifier:
+
+`*+ ++ ?+` => Never give characters back
+
+### Atomic group:
+
+(?>...) => Once matched, don't backtrack into it
+
+### Lookahead:
+
+`(?=...) (?!...)` Assert what follows, without consuming it
+
+### Lookbehind:
+
+`(?<=...) (?>!...)` assert what precedes
+
+### Inline flags
+
+`(?i)` ignore case from this point
+
+### reset match start:
+
+\K => Don't print what was matched so far.
+
+### Recursion:
+
+`(?R)` => The pattern calls itself.
+
+### Unicode properties:
+
+`\p{L}` => Any letter in any script.
+
+***
+
+**What it adds over**   `-E`
+
+| Feature      | Example          | Meaning                                                                |
+| ------------ | ---------------- | ---------------------------------------------------------------------- |
+| Shortcuts    | `\d`, `\w`, `\s` | digit, word character, whitespace (`-E` needs `[0-9]`, `[[:alnum:]_]`) |
+| `\K`         | `user \K\w+`     | "forget everything matched so far", so `-o` prints only what follows   |
+| Lookahead    | `\d+(?=ms)`      | match digits only if `ms` follows, without including `ms`              |
+| Lookbehind   | `(?<=\$)\d+`     | match digits only if a `$` comes before them                           |
+| Non-greedy   | `".+?"`          | match as little as possible                                            |
+| Inline flags | `(?i)error`      | case-insensitive from this point on                                    |
 ***
 # find:
 **The file pattern Finder:**
@@ -472,20 +638,6 @@ Turns on [PCRE](https://www.pcre.org/).
 >grep -P 
 > ```
 
-**PCRE** stands for **Perl Compatible Regular Expressions**. It's a regex library, and `grep -P` tells GNU grep to read your pattern in Perl's regex syntax instead of grep's default syntax.
-
-Perl's regex dialect became popular because it was much more powerful than the old POSIX regexes (`grep` basic, `grep -E` extended). In 1997 Philip Hazel wrote a C library that copied Perl's syntax so other programs could use it, and it's still maintained today as PCRE2. Many tools use it or something very close to it, including PHP, nginx, Apache, and R. Python's `re` and JavaScript regexes are similar in spirit.
-
-**What it adds over**   `-E`
-
-| Feature      | Example          | Meaning                                                                |
-| ------------ | ---------------- | ---------------------------------------------------------------------- |
-| Shortcuts    | `\d`, `\w`, `\s` | digit, word character, whitespace (`-E` needs `[0-9]`, `[[:alnum:]_]`) |
-| `\K`         | `user \K\w+`     | "forget everything matched so far", so `-o` prints only what follows   |
-| Lookahead    | `\d+(?=ms)`      | match digits only if `ms` follows, without including `ms`              |
-| Lookbehind   | `(?<=\$)\d+`     | match digits only if a `$` comes before them                           |
-| Non-greedy   | `".+?"`          | match as little as possible                                            |
-| Inline flags | `(?i)error`      | case-insensitive from this point on                                    |
 It follows the [[Search Files#Regular expressions|Regular Expression notation]].
 Ex:
 - [[Search Files#Quantifiers|Quantifiers]]
@@ -883,53 +1035,15 @@ This command is used to insert a hole file content after the line match.
 
 ***
 # Advanced File Search Syntax:
-While using the terminal is crucial to know advanced search methods to develop faster and more efficient ways.
 
-One of the most needed things on computing is a notation of how to search and modify a sequence of characters. 
+In 1999 ECMAScrpit[^3] 3 adds regex to JavaScript standard.
 
-With that in mind, in 1950 a mathematician called Stephen Kleene describes what's a **Regular Expression** while studying models of neural networks.
-
-So, in 1968 Ken Thompson publishes a method to compile regex[^1] for fast searching, and uses regex  in editors.
-
-In 1970, Unix `ed`, `grep`, `sed` and `awk` spread it; the name `grep` comes from the `ed` command `g/re/p`.
-
-In 1987 Perl appears and greatly expands the syntax.
-
-In 1992 POSIX.2[^2] standardizes BRE[^3] and ERE[^4]. 
-
-In 1999 ECMAScrpit[^5] 3 adds regex to JavaScript standard.
-
-In 2015 PCRE2[^6] is releaseased.
+In 2015 PCRE2[^4] is releaseased.
 
 **Engine types**
 
-- **Automaton (DFA[^8]/NFA[^9]):** follows all possibilities without rewinding, so time grows linearly with the text. Examples: Rust regex, RE2.
+- **Automaton (DFA[^5]/NFA[^6]):** follows all possibilities without rewinding, so time grows linearly with the text. Examples: Rust regex, RE2.
 - **Backtracking:** tries one path and rewinds on failure. It supports more features but can take exponential time. Examples: PCRE, Perl, JavaScript.
-
-***
-## Notation
-
-The table uses ERE, the flavor of `grep -E`.
-
-|   |   |   |   |
-|---|---|---|---|
-|Symbol|Meaning|Example|Matches|
-|`.`|any character|`c.t`|cat, cut|
-|`^`|start of line|`^a`|a line starting with a|
-|`$`|end of line|`a$`|a line ending with a|
-|`*`|0 or more|`ab*`|a, ab, abbb|
-|`+`|1 or more|`ab+`|ab, abbb|
-|`?`|0 or 1|`colou?r`|color, colour|
-|`{n,m}`|n to m times|`a{2,3}`|aa, aaa|
-|`[...]`|one of the set|`[abc]`|a, b, c|
-|`[^...]`|one not in the set|`[^0-9]`|a non-digit|
-|`(...)`|group|`(ab)+`|ab, abab|
-|`a\|b`|either side|`cat\|dog`|cat, dog|
-|`\`|literal symbol|`\.`|a dot|
-
-**Character classes** go inside brackets: `[[:digit:]]`, `[[:alpha:]]`, `[[:alnum:]]`, `[[:space:]]`.
-
-**Differences between flavors**
 
 - **BRE:** write `\(...\)` and `\{n,m\}`. GNU tools also accept `\+`, `\?` and `\|`.
 - **PCRE and ECMAScript:** add `\d`, lazy quantifiers like `*?` and lookaheads `(?=...)`.
@@ -940,21 +1054,17 @@ The table uses ERE, the flavor of `grep -E`.
 
 [^2]: Portable Operating System Interface (X nods from Unix)
 
-[^3]: Basic Regular Expression
+[^3]: European Computer Manufactures Association Script
 
-[^4]: Extended Regular Expression
+[^4]: Perl Compatible Regular Expression
 
-[^5]: European Computer Manufactures Association Script
-
-[^6]: Perl Compatible Regular Expression
-
-[^7]:  Deterministic Finite Automation:
+[^5]:  Deterministic Finite Automation:
 	It is defined by five parts: a set of states Q, an alphabet Σ, a transition function δ, a start state q₀ and a set of accepting states F. The key rule is that δ maps (state, character) to exactly one next state:
 	$\delta \colon Q \times \Sigma \to Q$
 
-[^8]: Nondeterministic Finite Autimation:
+[^6]: Nondeterministic Finite Autimation:
 	It has the same five parts, but δ may give several next states, or none. It may also take ε-transitions, which consume no character:
 	$\delta \colon Q \times (\sigma \cup \{\varepsilon\}) \to \mathcal{P}(Q)$
 	Here P(Q) is the power set, meaning any subset of states. The NFA accepts if some choice of path ends in an accepting state.
 
-[^9]: 
+[^7]: Quick EDitor

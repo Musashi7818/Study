@@ -4,44 +4,107 @@
     "type": "split",
     "children": [
       {
-        "id": "f1f92bbb98223f36",
-        "type": "tabs",
+        "id": "3af8a0dfc6f63abe",
+        "type": "split",
         "children": [
           {
-            "id": "54da92fdb83be566",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "IT/Software/Terminal/Search Files.md",
-                "mode": "source",
-                "source": false
+            "id": "e98d5374381533b2",
+            "type": "split",
+            "dimension": 71.25984251968504,
+            "children": [
+              {
+                "id": "7eb931d5507f64a4",
+                "type": "tabs",
+                "children": [
+                  {
+                    "id": "e9aaa393635ea576",
+                    "type": "leaf",
+                    "state": {
+                      "type": "markdown",
+                      "state": {
+                        "file": "IT/Software/Terminal/Search Files.md",
+                        "mode": "source",
+                        "source": false
+                      },
+                      "icon": "lucide-file",
+                      "title": "Search Files"
+                    }
+                  }
+                ]
               },
-              "icon": "lucide-file",
-              "title": "Search Files"
-            }
-          }
-        ]
-      },
-      {
-        "id": "dddbef9ed6edc43a",
-        "type": "tabs",
-        "children": [
+              {
+                "id": "ed93b2ba8b70ed2a",
+                "type": "tabs",
+                "children": [
+                  {
+                    "id": "540d9530b2bc8e38",
+                    "type": "leaf",
+                    "state": {
+                      "type": "excalidraw",
+                      "state": {
+                        "file": "Excalidraw/Lazy quantifiers.excalidraw.md"
+                      },
+                      "icon": "excalidraw-icon",
+                      "title": "Lazy quantifiers.excalidraw"
+                    }
+                  }
+                ]
+              }
+            ],
+            "direction": "vertical"
+          },
           {
-            "id": "975dd74d2fe04390",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "IT/Software/Terminal/Search Files.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Search Files"
-            }
+            "id": "3fdd0c386de112a6",
+            "type": "tabs",
+            "dimension": 28.74015748031496,
+            "children": [
+              {
+                "id": "fcded0ee7b81c7db",
+                "type": "leaf",
+                "pinned": true,
+                "state": {
+                  "type": "terminal:terminal",
+                  "state": {
+                    "terminal:terminal": {
+                      "cwd": "/home/musashi/Vaults/Study",
+                      "focus": false,
+                      "profile": {
+                        "args": [],
+                        "environment": [],
+                        "executable": "/bin/sh",
+                        "followTheme": true,
+                        "name": "",
+                        "platforms": {
+                          "linux": true
+                        },
+                        "pythonExecutable": "python3",
+                        "restoreHistory": false,
+                        "rightClickAction": "copyPaste",
+                        "successExitCodes": [
+                          "0",
+                          "SIGINT",
+                          "SIGTERM"
+                        ],
+                        "terminalOptions": {
+                          "documentOverride": null
+                        },
+                        "type": "integrated",
+                        "win32Backend": "conpty"
+                      },
+                      "profileSourceId": "linuxIntegratedDefault",
+                      "serial": null,
+                      "userTitle": ""
+                    }
+                  },
+                  "pinned": true,
+                  "icon": "terminal:tab-bezel",
+                  "title": "sh"
+                }
+              }
+            ]
           }
-        ]
+        ],
+        "direction": "horizontal"
       }
     ],
     "direction": "vertical"
@@ -238,6 +301,16 @@
               "icon": "calendar-days",
               "title": "Calendar"
             }
+          },
+          {
+            "id": "1163c9d3dacdb034",
+            "type": "leaf",
+            "state": {
+              "type": "excalidraw-sidepanel",
+              "state": {},
+              "icon": "excalidraw-icon",
+              "title": "Excalidraw Sidepanel"
+            }
           }
         ],
         "currentTab": 4
@@ -266,12 +339,16 @@
       "iconic-custom:Open rulebook": false
     }
   },
-  "active": "54da92fdb83be566",
+  "active": "e9aaa393635ea576",
   "lastOpenFiles": [
-    "Home.md",
-    "Text Editors.md",
+    "Excalidraw/Lazy quantifiers.excalidraw.md",
     "IT/Software/Terminal/Search Files.md",
     "IT/Software/Terminal/Terminal.md",
+    "Home.md",
+    "IT/Software/Terminal/Environment Variables.md",
+    "IT/Software/coding/Code.md",
+    "Perl.md",
+    "Text Editors.md",
     "Vim/NVim.md",
     "home/musashi/Vaults/Study/Vim/NVim.md",
     "home/musashi/Vaults/Study/Vim",
@@ -297,10 +374,6 @@
     "Math/Set.md",
     "IT/Software/Terminal/Pipes & Redirections.md",
     "IT/Software/Terminal/File Management.md",
-    "IT/Software/Terminal/Environment Variables.md",
-    "IT/Software/Terminal/Commands/Terminal File Manipulation commands.md",
-    "IT/Software/Terminal/File Managements.md",
-    "File Management.md",
     "Math/Math.base",
     "Pasted image 20261116011551.png",
     "IT/Software/coding/Web Development/Front End/Js/Js.base",
